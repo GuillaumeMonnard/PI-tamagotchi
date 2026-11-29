@@ -32,3 +32,16 @@ now = time.monotonic()
 last_tick = now
 # value of the last accepted button press, starts at now - COOLDOWN so the first press is accepted
 last_press = now - COOLDOWN
+
+
+
+# sleep function
+def sleep():
+  # acces global gauges
+  global energy
+  global hunger
+  # boost setup
+  boost = randint(EFFECT_MIN, EFFECT_MAX)
+  # update gauges
+  energy = min(GAUGE_MAX, energy + boost)
+  hunger = max(GAUGE_MIN, hunger - SIDE_COST)
