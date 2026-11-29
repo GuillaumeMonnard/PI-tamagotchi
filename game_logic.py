@@ -25,6 +25,10 @@ EFFECT_MAX = 30
 # amount lost by the other gauge when an action is performed (energy for eat and play, hunger for sleep)
 SIDE_COST = 5
 
+# amount lost by the gauges when an interval of time has passed
+DECAY_MIN = 1
+DECAY_MAX = 5
+
 # current time at launch, used to initialize last_tick and last_press
 now = time.monotonic()
 
@@ -67,3 +71,22 @@ def play():
   # update gauges
   mood = min(GAUGE_MAX, mood + boost)
   energy = max(GAUGE_MIN, energy - SIDE_COST)
+
+
+# tick function
+def tick():
+    # access global gauges
+    global last_tick
+    global hunger
+    global mood
+    global energy
+    # decay variable setup
+    hunger_decay = randint(DECAY_MIN, DECAY_MAX)
+    mood_decay = randint(DECAY_MIN, DECAY_MAX)
+    energy_decay = randint(DECAY_MIN, DECAY_MAX)
+    # update gauges
+    hunger = max(GAUGE_MIN, hunger - hunger_decay)
+    mood = max(GAUGE_MIN, mood - mood_decay)
+    energy = max(GAUGE_MIN, energy - energy_decay)
+    # update last_tick
+    last_tick = now
