@@ -45,3 +45,15 @@ def sleep():
   # update gauges
   energy = min(GAUGE_MAX, energy + boost)
   hunger = max(GAUGE_MIN, hunger - SIDE_COST)
+
+# eat function
+def eat():
+  #access global gauges
+  global hunger
+  global energy
+  #boost setup
+  boost = randint(EFFECT_MIN, EFFECT_MAX)
+  #update gauges
+  hunger = min(GAUGE_MAX, hunger + boost)
+  energy = max(GAUGE_MIN, energy - SIDE_COST)
+
