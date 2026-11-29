@@ -37,7 +37,7 @@ last_press = now - COOLDOWN
 
 # sleep function
 def sleep():
-  # acces global gauges
+  # access global gauges
   global energy
   global hunger
   # boost setup
@@ -59,6 +59,7 @@ def eat():
 
 # play function
 def play():
+  # access global gauges
   global mood
   global energy
   # boost setup
