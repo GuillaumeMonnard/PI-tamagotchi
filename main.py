@@ -2,8 +2,6 @@ import hardware
 import game_logic
 import time
 
-
-
 # main game loop
 while True:
     # update game_logic.now to current time
@@ -26,8 +24,7 @@ while True:
                 game_logic.sleep()
         # clear the list
         hardware.pressed_actions.clear()
-
-
-
-
-
+    # check the state and break the loop if state is "dead"
+    if game_logic.state() == "dead":
+        print("DEAD")
+        break

@@ -89,6 +89,7 @@ def tick():
     # update last_tick
     last_tick = now
 
+
 # state verification function
 def state():
     # gauges list
