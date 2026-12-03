@@ -2,7 +2,7 @@ from random import randint
 import time
 # -------------------------- SETUP --------------------------------------------------------------------
 # minimum time in seconds between two accepted button presses
-COOLDOWN = 15
+COOLDOWN = 3
 
 # time in seconds between two automatic gauge decreases
 TICK_INTERVAL = 10
@@ -108,3 +108,13 @@ def state():
         return "lacking"
     else:
         return "healthy"
+
+# check the cooldown and restart it if the press is accepted
+def try_action():
+    global last_press
+    if now - last_press >= COOLDOWN:
+        # press is accepted
+        last_press = now
+        return True
+    # press is not accepted
+    return False
