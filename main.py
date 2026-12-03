@@ -26,3 +26,8 @@ while True:
                 game_logic.sleep()
         # clear the list
         hardware.pressed_actions.clear()
+
+
+
+
+

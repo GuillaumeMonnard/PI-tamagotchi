@@ -2,7 +2,7 @@ from random import randint
 import time
 # -------------------------- SETUP --------------------------------------------------------------------
 # minimum time in seconds between two accepted button presses
-COOLDOWN = 3
+COOLDOWN = 15
 
 # time in seconds between two automatic gauge decreases
 TICK_INTERVAL = 10
