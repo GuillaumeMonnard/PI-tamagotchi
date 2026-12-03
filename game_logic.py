@@ -1,7 +1,6 @@
 from random import randint
 import time
-# SETUP
-
+# -------------------------- SETUP --------------------------------------------------------------------
 # minimum time in seconds between two accepted button presses
 COOLDOWN = 15
 
@@ -36,8 +35,7 @@ now = time.monotonic()
 last_tick = now
 # value of the last accepted button press, starts at now - COOLDOWN so the first press is accepted
 last_press = now - COOLDOWN
-
-
+# --------------------------------------------------------------------------------------------------------
 
 # sleep function
 def sleep():
