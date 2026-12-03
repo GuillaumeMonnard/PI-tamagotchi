@@ -41,36 +41,36 @@ last_press = now - COOLDOWN
 
 # sleep function
 def sleep():
-  # access global gauges
-  global energy
-  global hunger
-  # boost setup
-  boost = randint(EFFECT_MIN, EFFECT_MAX)
-  # update gauges
-  energy = min(GAUGE_MAX, energy + boost)
-  hunger = max(GAUGE_MIN, hunger - SIDE_COST)
+    # access global gauges
+    global energy
+    global hunger
+    # boost setup
+    boost = randint(EFFECT_MIN, EFFECT_MAX)
+    # update gauges
+    energy = min(GAUGE_MAX, energy + boost)
+    hunger = max(GAUGE_MIN, hunger - SIDE_COST)
 
 # eat function
 def eat():
-  # access global gauges
-  global hunger
-  global energy
-  # boost setup
-  boost = randint(EFFECT_MIN, EFFECT_MAX)
-  # update gauges
-  hunger = min(GAUGE_MAX, hunger + boost)
-  energy = max(GAUGE_MIN, energy - SIDE_COST)
+    # access global gauges
+    global hunger
+    global energy
+    # boost setup
+    boost = randint(EFFECT_MIN, EFFECT_MAX)
+    # update gauges
+    hunger = min(GAUGE_MAX, hunger + boost)
+    energy = max(GAUGE_MIN, energy - SIDE_COST)
 
 # play function
 def play():
-  # access global gauges
-  global mood
-  global energy
-  # boost setup
-  boost = randint(EFFECT_MIN, EFFECT_MAX)
-  # update gauges
-  mood = min(GAUGE_MAX, mood + boost)
-  energy = max(GAUGE_MIN, energy - SIDE_COST)
+    # access global gauges
+    global mood
+    global energy
+    # boost setup
+    boost = randint(EFFECT_MIN, EFFECT_MAX)
+    # update gauges
+    mood = min(GAUGE_MAX, mood + boost)
+    energy = max(GAUGE_MIN, energy - SIDE_COST)
 
 
 # tick function
@@ -90,3 +90,23 @@ def tick():
     energy = max(GAUGE_MIN, energy - energy_decay)
     # update last_tick
     last_tick = now
+
+# state verification function
+def state():
+    # gauges list
+    gauges_list = [hunger, mood, energy]
+    # number of gauges below the threshold
+    low_count = 0
+    # count the low gauges
+    for gauge in gauges_list:
+        if gauge < LOW_THRESHOLD:
+            low_count += 1
+    # decide the state from the number of gauges below the threshold
+    if low_count == 3:
+        return "dead"
+    elif low_count == 2:
+        return "critical"
+    elif low_count == 1:
+        return "lacking"
+    else:
+        return "healthy"
